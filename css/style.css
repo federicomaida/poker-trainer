@@ -311,3 +311,5 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .talk.speaking .mascot, .pressed, .ripple, .waves i { animation: none; }
 }
+
+.matrix-title { font-weight: 900; margin-bottom: 8px; }

@@ -154,10 +154,33 @@
   };
   C.tierOf = function (h) { return tierOf[h] != null ? tierOf[h] : 8; };
 
+  /* Espande una notazione di range in una lista di mani.
+     Esempi: "QQ+", "99-77", "AK", "AKs", "ATs+", "A5s-A2s", "KQo" */
+  var IDX = {}; RANKS.forEach(function (r, i) { IDX[r] = i; });
+  C.expand = function (str) {
+    var out = [];
+    function add(h) { if (out.indexOf(h) < 0) out.push(h); }
+    function combo(a, b, so) {
+      if (a === b) return add(a + b);
+      if (!so || so === "s") add(a + b + "s");
+      if (!so || so === "o") add(a + b + "o");
+    }
+    str.split(",").map(function (t) { return t.trim(); }).filter(Boolean).forEach(function (t) {
+      var m;
+      if ((m = t.match(/^([AKQJT2-9])\1\+$/))) { for (var i = IDX[m[1]]; i >= 0; i--) add(RANKS[i] + RANKS[i]); return; }
+      if ((m = t.match(/^([AKQJT2-9])\1-([AKQJT2-9])\2$/))) { for (var j = IDX[m[1]]; j <= IDX[m[2]]; j++) add(RANKS[j] + RANKS[j]); return; }
+      if ((m = t.match(/^([AKQJT2-9])([AKQJT2-9])(s|o)?\+$/))) { for (var k = IDX[m[2]]; k > IDX[m[1]]; k--) combo(m[1], RANKS[k], m[3]); return; }
+      if ((m = t.match(/^([AKQJT2-9])([AKQJT2-9])(s|o)?-\1([AKQJT2-9])\3?$/))) { for (var x = IDX[m[2]]; x <= IDX[m[4]]; x++) combo(m[1], RANKS[x], m[3]); return; }
+      if ((m = t.match(/^([AKQJT2-9])([AKQJT2-9])(s|o)?$/))) { combo(m[1], m[2], m[3]); return; }
+    });
+    return out;
+  };
+
   /* opts: { maxTier: n (mostra a colori solo fino a quel livello), onlyTier: n, legend: true, clickable: true } */
   C.matrix = function (o) {
     o = o || {};
-    var html = '<div class="matrix-wrap"><div class="matrix">';
+    if (o.groups) o.groups.forEach(function (g) { g._set = C.expand(g.hands); });
+    var html = '<div class="matrix-wrap">' + (o.title ? '<div class="matrix-title">' + o.title + "</div>" : "") + '<div class="matrix">';
     for (var r = 0; r < 13; r++) {
       for (var c = 0; c < 13; c++) {
         var h = C.handName(r, c), t = C.tierOf(h);
@@ -166,11 +189,22 @@
         if (o.onlyTier != null && t !== o.onlyTier) on = false;
         var tier = C.TIERS[t];
         var style = on ? "background:" + tier.color + ";color:" + tier.text : "";
+        if (o.groups) {
+          on = false; style = "";
+          for (var g = 0; g < o.groups.length; g++) {
+            if (o.groups[g]._set.indexOf(h) >= 0) { on = true; style = "background:" + o.groups[g].color + ";color:" + (o.groups[g].text || "#fff"); break; }
+          }
+        }
         html += '<div class="cell' + (on ? "" : " off") + (o.clickable ? " click" : "") + '" data-hand="' + h + '" data-tier="' + t + '" style="' + style + '">' + h + "</div>";
       }
     }
     html += "</div>";
-    if (o.legend !== false) {
+    if (o.groups) {
+      html += '<div class="legend">' + o.groups.map(function (g) {
+        var n = g._set.reduce(function (a, h) { return a + (h.length === 2 ? 6 : h[2] === "s" ? 4 : 12); }, 0);
+        return '<span class="lg"><i style="background:' + g.color + '"></i>' + g.label + " (" + (n / 13.26).toFixed(1).replace(".", ",") + "%)</span>";
+      }).join("") + "</div>";
+    } else if (o.legend !== false) {
       html += '<div class="legend">' + C.TIERS.map(function (t, i) {
         return '<span class="lg"><i style="background:' + t.color + '"></i>' + (i + 1) + ". " + t.name + "</span>";
       }).join("") + "</div>";
