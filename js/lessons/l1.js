@@ -677,7 +677,7 @@
       steps: [
         {
           say: "Puoi conoscere tutta la teoria del mondo, ma se gestisci male i soldi o la testa, perdi lo stesso. In questa lezione impari le tre regole che tengono in vita un giocatore: <b>bankroll</b>, <b>varianza</b> e <b>controllo del tilt</b>.",
-          board: { title: "Di cosa parliamo", rules: [
+          board: { title: "Cosa impari", rules: [
             "<b>Bankroll</b>: i soldi che dedichi solo al poker.",
             "<b>Varianza</b>: la fortuna nel breve periodo.",
             "<b>Tilt</b>: quando le emozioni prendono il controllo delle tue decisioni.",
