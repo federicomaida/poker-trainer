@@ -78,7 +78,7 @@
           (id === next ? '<a class="start-bubble" href="#/lezione/' + id + '">INIZIA</a>' : "") +
           '<a class="' + cls + '" href="#/lezione/' + id + '" title="' + UI.esc(l[1]) + '">' +
           (isDone(id) ? UI.icon.check : UI.icon[type]) + '<span class="num">' + id + "</span></a>" +
-          '<div class="node-label">' + UI.esc(l[1]) + (LESSONS[id] ? ' <em class="tag">completa</em>' : "") + "</div>" +
+          '<div class="node-label">' + UI.esc(l[1]) + "</div>" +
           "</div>";
       });
       html += "</div></section>";
