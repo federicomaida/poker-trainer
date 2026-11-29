@@ -22,22 +22,9 @@
     home: '<svg viewBox="0 0 24 24" class="ico"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>'
   };
 
-  /* ---------- Mascotte originale: "Gettone", una fiche sorridente ---------- */
+  /* ---------- Mascotte: "Asso", la carta animata disegnata da Federico ---------- */
   C.mascot = function (mood) {
-    var mouth = mood === "wow"
-      ? '<ellipse cx="50" cy="64" rx="6" ry="7" fill="#3b1d0e"/>'
-      : '<path d="M38 60 Q50 72 62 60" stroke="#3b1d0e" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    return (
-      '<svg viewBox="0 0 100 100" class="mascot">' +
-      '<circle cx="50" cy="50" r="46" fill="#ff7a45"/>' +
-      '<circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="12 12"/>' +
-      '<circle cx="50" cy="50" r="34" fill="#ffb067"/>' +
-      '<circle cx="38" cy="44" r="6" fill="#fff"/><circle cx="62" cy="44" r="6" fill="#fff"/>' +
-      '<circle cx="39" cy="45" r="3.2" fill="#1b1b2f"/><circle cx="63" cy="45" r="3.2" fill="#1b1b2f"/>' +
-      '<circle cx="30" cy="56" r="4" fill="#ff8f7a" opacity=".7"/><circle cx="70" cy="56" r="4" fill="#ff8f7a" opacity=".7"/>' +
-      mouth +
-      "</svg>"
-    );
+    return '<img class="mascot' + (mood === "wow" ? " wow" : "") + '" src="img/mascotte.png" alt="Asso, la mascotte">';
   };
 
   /* ---------- Lavagna verde con regole in riquadri ---------- */
@@ -60,6 +47,20 @@
     var r = code[0] === "T" ? "10" : code[0];
     var s = SUITS[code[1]];
     return '<div class="card ' + s[1] + (small ? " sm" : "") + '"><span class="r">' + r + '</span><span class="s">' + s[0] + "</span></div>";
+  };
+
+  /* ---------- Box esempio con carte ----------
+     ex = { title, items:[{ cards:[..], name, tag, tagColor, board:[..], text }] } */
+  C.examples = function (ex) {
+    var items = (ex.items || []).map(function (it) {
+      var cards = (it.cards || []).map(function (c) { return C.card(c); }).join("");
+      var board = it.board ? '<div class="ex-board"><small>Board</small><div class="ex-cards">' + it.board.map(function (c) { return C.card(c, true); }).join("") + "</div></div>" : "";
+      return '<div class="ex-item"><div class="ex-hand"><div class="ex-cards">' + cards + "</div>" +
+        (it.name ? '<div class="ex-name">' + it.name + "</div>" : "") +
+        (it.tag ? '<span class="ex-tag" style="background:' + (it.tagColor || "#6d4cf2") + '">' + it.tag + "</span>" : "") +
+        "</div>" + board + '<div class="ex-text">' + it.text + "</div></div>";
+    }).join("");
+    return '<div class="examples"><div class="ex-title">🃏 ' + (ex.title || "Esempio") + "</div>" + items + "</div>";
   };
 
   /* ---------- Tavolo 6-max realistico ----------

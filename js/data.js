@@ -1,4 +1,4 @@
-/* Struttura del corso: 6 livelli + strumento del simulatore, 73 lezioni.
+/* Struttura del corso: 6 livelli, 72 lezioni. Lo strumento di allenamento (revisione mani) è separato: vedi TOOLS.
    type: "teoria" (lampadina) | "esercizio" (guantone)
    badge: null | "Avanzato" | "Esperto" */
 window.COURSE = [
@@ -109,13 +109,6 @@ window.COURSE = [
       [71, "Statistiche avversarie (VPIP, PFR, 3-bet %)", "teoria", "Leggere l'avversario dai numeri dell'HUD."],
       [72, "Exploit contro tough-caller, over-folder, chi punta molto e chi punta poco", "teoria", "Aggiustamenti concreti per ogni tipo di avversario."]
     ]
-  },
-  {
-    id: 7, name: "Strumento del simulatore", label: "STRUMENTO",
-    desc: "Rivedi le mani giocate e impara dagli errori.",
-    lessons: [
-      [73, "Revisione delle mani giocate, con errore e giocata corretta", "esercizio", "Ogni mano giocata viene analizzata: dove hai sbagliato e cosa era giusto."]
-    ]
   }
 ];
 
@@ -126,3 +119,9 @@ window.COURSE.forEach(function (ch) {
     window.LESSON_INDEX[l[0]] = { id: l[0], title: l[1], type: l[2], intro: l[3], chapter: ch };
   });
 });
+
+/* Strumenti di allenamento: pannello a sinistra nella home, non sono lezioni */
+window.TOOLS = [
+  { id: "revisione", name: "Revisione mani", desc: "Gioca mani realistiche e rivedi ogni errore con la giocata corretta.", status: "In arrivo" }
+];
+window.TOTAL_LESSONS = Object.keys(window.LESSON_INDEX).length;
