@@ -285,3 +285,29 @@ button { font: inherit; cursor: pointer; }
   .felt { border-width: 8px; }
   .dots { display: none; }
 }
+
+/* ---------- Asso che parla ---------- */
+.talk.speaking .mascot { animation: talk .32s ease-in-out infinite alternate; }
+@keyframes talk {
+  0% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
+  100% { transform: translateY(-4px) rotate(3deg) scale(1.03, .97); }
+}
+.bubble .waves { position: absolute; top: -12px; left: 18px; display: none; gap: 3px; align-items: flex-end; height: 16px; background: var(--purple); padding: 3px 7px; border-radius: 99px; }
+.talk.speaking .bubble .waves { display: flex; }
+.waves i { width: 3px; background: #fff; border-radius: 2px; animation: wave .6s ease-in-out infinite; }
+.waves i:nth-child(2) { animation-delay: .15s; } .waves i:nth-child(3) { animation-delay: .3s; }
+@keyframes wave { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+.talk.speaking .bubble { box-shadow: 0 0 0 3px rgba(143,107,255,.55); transition: box-shadow .2s; }
+.end.speaking .mascot { animation: talk .32s ease-in-out infinite alternate; }
+.voice-btn { border: 0; font-size: 18px; color: var(--text); }
+
+/* ---------- Pulsante premuto ---------- */
+.btn, .round, .opt, .tool, .jump, .icon-btn, .switch-row { position: relative; overflow: hidden; }
+.pressed { animation: press .25s ease-out; }
+@keyframes press { 40% { transform: scale(.92); } 100% { transform: scale(1); } }
+.ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: ripple .55s ease-out forwards; pointer-events: none; }
+.opt .ripple, .round:not(.go) .ripple { background: rgba(143,107,255,.35); }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .talk.speaking .mascot, .pressed, .ripple, .waves i { animation: none; }
+}
