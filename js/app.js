@@ -14,7 +14,7 @@
 
   /* ---------- Impostazioni ---------- */
   var SKEY = "pokerTrainer.settings.v1";
-  var settings = { assoCattivo: true };
+  var settings = { assoCattivo: true, voce: true };
   try { var st = JSON.parse(localStorage.getItem(SKEY)); if (st) for (var k in st) settings[k] = st[k]; } catch (e) {}
   function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch (e) {} }
 
@@ -43,6 +43,7 @@
     var h = location.hash.replace(/^#\/?/, "");
     var m = h.match(/^lezione\/(\d+)/);
     window.scrollTo(0, 0);
+    if (window.Voice) Voice.stop();
     if (m && LESSON_INDEX[+m[1]]) return renderLesson(+m[1]);
     var t = h.match(/^allenamento\/(\w+)/);
     if (t) return renderTool(t[1]);
@@ -87,6 +88,7 @@
     html += "</main></div>";
     app.innerHTML = html;
     document.getElementById("cattivo").onchange = function () { settings.assoCattivo = this.checked; saveSettings(); };
+    document.getElementById("voce").onchange = function () { settings.voce = this.checked; saveSettings(); };
     var r = document.getElementById("reset");
     r.onclick = function () {
       if (r.dataset.armed) { progress = {}; saveProgress(progress); renderMap(); }
@@ -117,7 +119,9 @@
       '<div class="side-sec side-levels"><div class="side-title">Livelli</div>' + chapters + "</div>" +
       '<div class="side-sec"><div class="side-title">Impostazioni</div>' +
       '<label class="switch-row"><span><b>Modalità Asso cattivo</b><small>Asso ti insulta pesante quando sbagli. Spegnila per la versione gentile.</small></span>' +
-      '<input type="checkbox" id="cattivo"' + (settings.assoCattivo ? " checked" : "") + '><i class="switch"></i></label></div></aside>';
+      '<input type="checkbox" id="cattivo"' + (settings.assoCattivo ? " checked" : "") + '><i class="switch"></i></label>' +
+      '<label class="switch-row"><span><b>Voce di Asso</b><small>Asso legge ad alta voce le spiegazioni. Tocca Asso per riascoltare.</small></span>' +
+      '<input type="checkbox" id="voce"' + (settings.voce ? " checked" : "") + '><i class="switch"></i></label></div></aside>';
   }
 
   /* ---------- Pagina strumento ---------- */
@@ -169,7 +173,9 @@
       for (var i = 0; i < stepsTotal; i++) dots += '<i class="' + (i <= stepNow ? "on" : "") + '"></i>';
       return '<header class="topbar lesson-top"><a class="icon-btn" href="#/" aria-label="Torna alla mappa">' + UI.icon.home + "</a>" +
         '<div class="lt-title"><small>' + info.chapter.label + " · Lezione " + id + "</small><b>" + UI.esc(info.title) + "</b></div>" +
-        '<div class="dots">' + dots + "</div></header><main class=\"lesson\">" + inner + "</main>";
+        '<div class="dots">' + dots + "</div>" +
+        '<button class="icon-btn voice-btn" aria-label="Voce di Asso" title="Voce di Asso">' + (settings.voce ? "🔊" : "🔇") + "</button>" +
+        "</header><main class=\"lesson\">" + inner + "</main>";
     }
 
     function visual(s) {
@@ -190,10 +196,11 @@
       var nav = '<div class="nav"><button class="round back" ' + (state.step === 0 ? "disabled" : "") + ' aria-label="Indietro">' + UI.icon.left + "</button>" +
         '<span class="count">' + (state.step + 1) + " / " + data.steps.length + "</span>" + fwdBtn + "</div>";
       // prima la spiegazione, poi l'immagine, poi di nuovo i comandi in fondo
-      var html = '<div class="talk">' + UI.mascot(s.mood) + '<div class="bubble"><p>' + s.say + "</p>" + nav + "</div></div>" +
+      var html = '<div class="talk">' + UI.mascot(s.mood) + '<div class="bubble"><span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><p>' + s.say + "</p>" + nav + "</div></div>" +
         '<div class="stage">' + visual(s) + "</div>" +
         '<div class="bottom-nav">' + nav + "</div>";
       app.innerHTML = shell(html, data.steps.length + (data.quiz.length ? 1 : 0), state.step);
+      bindVoice(s.say, document.querySelector(".talk"));
       Array.prototype.forEach.call(document.querySelectorAll(".back"), function (b) {
         b.onclick = function () { state.step--; drawStep(); };
       });
@@ -218,6 +225,7 @@
         '<div class="opts">' + opts + "</div>" +
         '<div class="feedback" id="fb"></div></div>';
       app.innerHTML = shell(html, data.steps.length + 1, data.steps.length);
+      bindVoice(q.q, null);
       Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (b) {
         b.onclick = function () {
           if (state.answered) return;
@@ -228,8 +236,10 @@
           document.querySelector('.opt[data-i="' + q.correct + '"]').classList.add("right");
           var fb = document.getElementById("fb");
           fb.className = "feedback show " + (ok ? "ok" : "ko");
-          fb.innerHTML = '<div class="talk mini">' + UI.mascot(ok ? "" : "wow") + '<div class="bubble"><p><b>' + UI.esc(assoLine(ok)) + "</b> " + q.explain + "</p>" +
+          fb.innerHTML = '<div class="talk mini">' + UI.mascot(ok ? "" : "wow") + '<div class="bubble"><span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><p><b>' + UI.esc(assoLine(ok)) + "</b> " + q.explain + "</p>" +
             '<button class="btn primary" id="nextq">' + (state.q < data.quiz.length - 1 ? "Prossima domanda" : "Vedi risultato") + "</button></div></div>";
+          var line = fb.querySelector(".bubble p").innerHTML;
+          bindVoice(line, fb.querySelector(".talk"));
           document.getElementById("nextq").onclick = function () {
             if (state.q < data.quiz.length - 1) { state.q++; drawQuiz(); }
             else { markDone(id, state.score + "/" + data.quiz.length); drawEnd(); }
@@ -246,10 +256,45 @@
         '<div class="end-btns"><a class="btn" href="#/">Torna alla mappa</a>' +
         (nxt ? '<a class="btn primary" href="#/lezione/' + nxt + '">Lezione ' + nxt + " →</a>" : "") + "</div></div>";
       app.innerHTML = shell(html, 1, 0);
+      var endTalk = document.querySelector(".end");
+      bindVoice("Lezione completata! " + (data.quiz.length ? "Hai fatto " + state.score + " su " + data.quiz.length + "." : ""), endTalk);
+    }
+
+    /* Collega la voce: legge il testo, anima Asso, il pulsante in alto attiva/spegne */
+    function bindVoice(text, talkEl) {
+      Voice.speak(text, talkEl, settings.voce);
+      var vb = document.querySelector(".voice-btn");
+      if (vb) vb.onclick = function () {
+        settings.voce = !settings.voce; saveSettings();
+        vb.textContent = settings.voce ? "🔊" : "🔇";
+        if (settings.voce) Voice.speak(text, talkEl, true); else Voice.stop();
+      };
+      if (talkEl) {
+        var m = talkEl.querySelector(".mascot");
+        if (m) { m.style.cursor = "pointer"; m.title = "Tocca Asso per riascoltare"; m.onclick = function () { Voice.speak(text, talkEl, settings.voce); }; }
+      }
     }
 
     drawStep();
   }
+
+  /* Animazione quando premi un pulsante: piccolo "schiacciamento" + onda */
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest && e.target.closest(".btn, .round, .opt, .node, .tool, .jump, .icon-btn, .start-bubble, .switch-row");
+    if (!el || el.disabled) return;
+    el.classList.remove("pressed"); void el.offsetWidth; el.classList.add("pressed");
+    setTimeout(function () { el.classList.remove("pressed"); }, 300);
+    if (el.matches(".node, .start-bubble")) return; // forme con parti esterne: solo lo schiacciamento
+    var r = el.getBoundingClientRect();
+    var dot = document.createElement("span");
+    dot.className = "ripple";
+    var size = Math.max(r.width, r.height) * 2;
+    dot.style.width = dot.style.height = size + "px";
+    dot.style.left = (e.clientX - r.left - size / 2) + "px";
+    dot.style.top = (e.clientY - r.top - size / 2) + "px";
+    el.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 550);
+  });
 
   route();
 })();
