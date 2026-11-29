@@ -12,7 +12,7 @@
     1: {
       steps: [
         {
-          say: "Ciao! Sono <b>Asso</b> e ti accompagno in tutto il percorso. Partiamo dalla decisione che prendi più spesso: <b>quali mani giocare prima del flop</b>. La prendi in ogni singola mano, quindi anche un piccolo errore qui, ripetuto centinaia di volte, ti costa moltissimo.",
+          say: "Ciao! Sono <b>Asso</b> e da adesso ti seguo io. Inizi dalla decisione che prendi più spesso: <b>quali mani giocare prima del flop</b>. La prendi in ogni singola mano, quindi anche un piccolo errore qui, ripetuto centinaia di volte, ti costa moltissimo.",
           examples: { title: "Due mani a confronto", items: [
             { cards: ["Ah", "Kh"], name: "AKs", tag: "Fortissima", tagColor: V, text: "Due carte alte dello stesso seme. Può fare <b>coppia alta</b> con il kicker migliore, <b>colore</b> e <b>scala</b> (T-J-Q-K-A). Ha tanti modi di vincere." },
             { cards: ["7c", "2d"], name: "72o", tag: "Debolissima", tagColor: GR, text: "Carte basse, staccate e di semi diversi. Non possono stare nella stessa scala, non fanno colore insieme e anche quando fai coppia spesso qualcuno ha una coppia più alta." }
@@ -28,7 +28,7 @@
           ] }
         },
         {
-          say: "Vediamo le combo con le carte vere, perché questo concetto tornerà in tutte le lezioni avanzate. Nota bene: una mano offsuit è <b>3 volte più frequente</b> della stessa mano suited. Quando un avversario ha \"AK\", è molto più probabile che sia AKo.",
+          say: "Guarda le combo con le carte vere, perché questo concetto tornerà in tutte le lezioni avanzate. Nota bene: una mano offsuit è <b>3 volte più frequente</b> della stessa mano suited. Quando un avversario ha \"AK\", è molto più probabile che sia AKo.",
           examples: { title: "Contare le combinazioni", items: [
             { cards: ["As", "Ah"], name: "AA: 6 combo", tag: "Coppia", tagColor: V, text: "A♠A♥, A♠A♦, A♠A♣, A♥A♦, A♥A♣, A♦A♣. Quattro assi presi a due a due danno <b>6 coppie possibili</b>." },
             { cards: ["Ks", "Qs"], name: "KQs: 4 combo", tag: "Suited", tagColor: R, text: "K♠Q♠, K♥Q♥, K♦Q♦, K♣Q♣. Una combo per ogni seme: <b>4</b>." },
@@ -36,7 +36,7 @@
           ] }
         },
         {
-          say: "Per avere tutte le 169 mani sotto gli occhi usiamo una griglia 13×13, chiamata <b>matrice</b>. Imparare a leggerla è fondamentale: la userai in ogni lezione, per i range di apertura, di difesa, di 3-bet e così via.",
+          say: "Per avere tutte le 169 mani sotto gli occhi usi una griglia 13×13, chiamata <b>matrice</b>. Imparare a leggerla è fondamentale: la userai in ogni lezione, per i range di apertura, di difesa, di 3-bet e così via.",
           board: { title: "Come si legge la matrice", rules: [
             "Le righe e le colonne vanno da <b>A</b> (in alto/sinistra) a <b>2</b>.",
             "<b>Diagonale</b>: le coppie (AA, KK, QQ…).",
@@ -110,16 +110,16 @@
           ] }
         },
         {
-          say: "Ecco come si usano i colori in pratica. Più giocatori devono ancora parlare dopo di te, più è probabile che qualcuno abbia una mano forte, quindi apri meno colori. Da <b>UTG</b> apri circa fino al <b>verde scuro</b> (16% delle mani). Questa è la matrice con quei livelli.",
+          say: "Ecco come usi i colori in pratica. Più giocatori devono ancora parlare dopo di te, più è probabile che qualcuno abbia una mano forte, quindi apri meno colori. Da <b>UTG</b> apri circa fino al <b>verde scuro</b> (16% delle mani). Questa è la matrice con quei livelli.",
           matrix: { maxTier: 4 }
         },
         {
-          say: "Dal <b>bottone</b>, invece, devi superare solo i due bui e avrai la posizione per tutta la mano: puoi aprire fino al <b>bianco</b>, circa il 40% delle mani. Guarda quanta differenza! Le percentuali esatte per ogni posizione le vedremo nella lezione 5: per ora ricorda il principio.",
+          say: "Dal <b>bottone</b>, invece, devi superare solo i due bui e avrai la posizione per tutta la mano: puoi aprire fino al <b>bianco</b>, circa il 40% delle mani. Guarda quanta differenza! Le percentuali esatte per ogni posizione le studi nella lezione 5: per ora ricorda il principio.",
           mood: "wow",
           matrix: { maxTier: 7 }
         },
         {
-          say: "Prima dell'esercizio, gli errori più comuni dei principianti. Riconoscerli ti fa risparmiare subito molte fiches.",
+          say: "Prima dell'esercizio, ecco gli errori che all'inizio fai anche tu, garantito. Riconoscili e risparmi subito un sacco di fiches.",
           board: { title: "Errori da evitare", rules: [
             "Giocare <b>qualsiasi asso</b>: A3o, A7o da prima posizione sono mani bianche, spesso dominate.",
             "Sopravvalutare le <b>suited deboli</b>: K4s o J5s restano mani marginali.",
@@ -181,7 +181,7 @@
     3: {
       steps: [
         {
-          say: "In questa lezione scopri due vantaggi che i giocatori forti sfruttano in ogni mano: la <b>posizione</b> e l'<b>iniziativa</b>. Prima conosciamo il tavolo. Al tavolo 6-max ci sono sei posti e ognuno ha un nome che dipende da dove si trova il <b>bottone del dealer</b> (la D bianca).",
+          say: "In questa lezione scopri due vantaggi che i giocatori forti sfruttano in ogni mano: la <b>posizione</b> e l'<b>iniziativa</b>. Prima impara il tavolo. Al tavolo 6-max ci sono sei posti e ognuno ha un nome che dipende da dove si trova il <b>bottone del dealer</b> (la D bianca).",
           table: {
             seats: { UTG: {}, HJ: {}, CO: {}, BTN: { hero: true, cards: ["Ah", "Qh"] }, SB: { bet: 0.5 }, BB: { bet: 1 } },
             button: "BTN", pot: 1.5, rake: "Rake 5% (max 3 bb)"
@@ -206,7 +206,7 @@
           ] }
         },
         {
-          say: "Facciamo due conti per capire perché UTG deve giocare stretto. La probabilità che un singolo giocatore abbia una mano molto forte (TT o meglio, oppure AK) è circa il <b>3,5%</b>. Sembra poco, ma più avversari restano, più cresce la probabilità che <b>almeno uno</b> ce l'abbia.",
+          say: "Fai due conti con me per capire perché UTG deve giocare stretto. La probabilità che un singolo giocatore abbia una mano molto forte (TT o meglio, oppure AK) è circa il <b>3,5%</b>. Sembra poco, ma più avversari restano, più cresce la probabilità che <b>almeno uno</b> ce l'abbia.",
           examples: { title: "Stessa mano, posizione diversa", items: [
             { cards: ["Kc", "Td"], name: "KTo da UTG", tag: "Fold", tagColor: R, text: "Restano 5 avversari: circa <b>16%</b> di probabilità che qualcuno abbia TT+ o AK. E anche quando ti pagano, giocherai il resto della mano fuori posizione. KTo qui perde soldi." },
             { cards: ["Kc", "Td"], name: "KTo dal BTN", tag: "Rilancio", tagColor: VS, text: "Restano solo i bui: circa <b>7%</b>. Spesso foldano e vinci subito 1,5 bb, e se pagano avrai la posizione su di loro. Qui KTo è un rilancio profittevole." }
@@ -222,7 +222,7 @@
           ] }
         },
         {
-          say: "Guardiamo una mano reale. Hai rilanciato dal BTN con A♥Q♥ e il BB ha chiamato. Al flop K♦ 7♥ 2♣ il BB deve decidere <b>per primo</b>, senza sapere cosa farai tu. Tu invece deciderai dopo aver visto la sua azione.",
+          say: "Guarda questa mano reale. Hai rilanciato dal BTN con A♥Q♥ e il BB ha chiamato. Al flop K♦ 7♥ 2♣ il BB deve decidere <b>per primo</b>, senza sapere cosa farai tu. Tu invece deciderai dopo aver visto la sua azione.",
           table: {
             seats: { UTG: { folded: true }, HJ: { folded: true }, CO: { folded: true }, BTN: { hero: true, cards: ["Ah", "Qh"], stack: 97.5 }, SB: { folded: true }, BB: { stack: 97.5 } },
             button: "BTN", pot: 5.5, board: ["Kd", "7h", "2c"], toAct: "BB", actions: ["Check", "Punta 2", "Punta 4"],
@@ -230,7 +230,7 @@
           }
         },
         {
-          say: "Vantaggio numero 1 della posizione: <b>l'informazione</b>. Ogni azione dell'avversario ti dice qualcosa sulla sua mano prima che tu debba scegliere. Nella mano di prima, vediamo come cambia la tua decisione in base a cosa fa il BB.",
+          say: "Vantaggio numero 1 della posizione: <b>l'informazione</b>. Ogni azione dell'avversario ti dice qualcosa sulla sua mano prima che tu debba scegliere. Nella mano di prima, guarda come cambia la tua decisione in base a cosa fa il BB.",
           examples: { title: "Decidi dopo aver visto l'avversario", items: [
             { cards: ["Ah", "Qh"], name: "Se BB fa check", board: ["Kd", "7h", "2c"], text: "Il check spesso indica una mano senza un re. Puoi <b>puntare piccolo</b> per farlo foldare, oppure fare check anche tu e vedere il turn <b>gratis</b>: un A o una Q ti danno coppia." },
             { cards: ["Ah", "Qh"], name: "Se BB punta", board: ["Kd", "7h", "2c"], text: "Una puntata da chi parla per primo indica spesso un re o un 7. Con solo asso alto puoi <b>foldare</b> spendendo zero, senza aver investito altro." }
@@ -260,7 +260,7 @@
           ] }
         },
         {
-          say: "Vediamo l'iniziativa in un esempio. Il CO rilancia, il BB chiama. Al flop arriva A♠ K♦ 5♣. Il CO può avere tutte le mani forti: AA, KK, AK, AQ. Il BB quasi mai, perché con AA, KK e AK avrebbe fatto 3-bet. Questo flop <b>favorisce chi ha l'iniziativa</b>, e il CO può puntare spesso.",
+          say: "Guarda l'iniziativa in un esempio. Il CO rilancia, il BB chiama. Al flop arriva A♠ K♦ 5♣. Il CO può avere tutte le mani forti: AA, KK, AK, AQ. Il BB quasi mai, perché con AA, KK e AK avrebbe fatto 3-bet. Questo flop <b>favorisce chi ha l'iniziativa</b>, e il CO può puntare spesso.",
           table: {
             seats: { UTG: { folded: true }, HJ: { folded: true }, CO: { hero: true, cards: ["Qs", "Jh"], stack: 97.5 }, BTN: { folded: true }, SB: { folded: true }, BB: { stack: 97.5 } },
             button: "BTN", pot: 5.5, board: ["As", "Kd", "5c"], toAct: "BB", actions: ["Check", "Punta 2"], rake: "Rake 5% (max 3 bb)"
@@ -280,12 +280,12 @@
           ] }
         },
         {
-          say: "Cosa cambia nel tuo gioco da subito? Tre regole semplici che tutti i giocatori forti seguono. Nelle prossime lezioni le trasformeremo in range precisi.",
+          say: "Cosa cambia nel tuo gioco da subito? Tre regole semplici che tutti i giocatori forti seguono. Nelle prossime lezioni le trasformi in range precisi.",
           board: { title: "Regole pratiche", rules: [
             "<b>Apri più mani</b> man mano che ti avvicini al bottone.",
             "Fuori posizione preferisci <b>rilanciare o foldare</b> piuttosto che chiamare.",
             "Con mani medie <b>in posizione</b> sfrutta i check per vedere carte gratis.",
-            "Il BB può difendere tante mani perché ha lo <b>sconto</b>: lo vedremo nella lezione 6."
+            "Il BB può difendere tante mani perché ha lo <b>sconto</b>: lo studi nella lezione 6."
           ] },
           examples: { title: "Esempio della regola 2", items: [
             { cards: ["Ac", "Jd"], name: "SB contro BTN", tag: "3-bet", tagColor: VS, text: "Il BTN rilancia e tu sei nello SB con AJo. Se chiami giocherai tutta la mano <b>fuori posizione e senza iniziativa</b>. Meglio un <b>3-bet</b>: prendi l'iniziativa e spesso vinci subito." }
@@ -346,7 +346,7 @@
         {
           say: "Questa è la matematica più importante del poker, e ti prometto che bastano una divisione e due moltiplicazioni. L'idea di base è semplice: ogni volta che chiami una puntata, stai facendo una <b>scommessa</b>. Una scommessa è buona se <b>quanto puoi vincere</b> ripaga abbastanza <b>quanto spesso perdi</b>.",
           board: { title: "Un gioco per capire", rules: [
-            "Lanciamo una moneta: se esce testa vinci 3 €, se esce croce perdi 1 €.",
+            "Lanci una moneta: se esce testa vinci 3 €, se esce croce perdi 1 €.",
             "Perdi metà delle volte, ma quando vinci prendi il triplo.",
             "Su 100 lanci: +150 € − 50 € = <b>+100 €</b>. Ti conviene giocare!",
             "Il poker funziona così: confronti il <b>prezzo</b> con la <b>probabilità</b>."
@@ -360,7 +360,7 @@
           ] }
         },
         {
-          say: "Ora le pot odds, con un esempio passo per passo. Il piatto è di 10 bb e l'avversario punta 5 bb. Nel piatto ora ci sono 15 bb, e tu devi mettere 5 bb per provare a vincerli. Se chiami, il piatto finale sarà di 20 bb.",
+          say: "Ora calcoli le pot odds, passo per passo. Il piatto è di 10 bb e l'avversario punta 5 bb. Nel piatto ora ci sono 15 bb, e tu devi mettere 5 bb per provare a vincerli. Se chiami, il piatto finale sarà di 20 bb.",
           board: { title: "Passo per passo", rules: [
             "1. Piatto prima della puntata: <b>10 bb</b>.",
             "2. L'avversario punta <b>5 bb</b> → nel piatto ci sono 15 bb.",
@@ -404,7 +404,7 @@
           ] }
         },
         {
-          say: "Ora trasformiamo gli outs in percentuale con la <b>regola del 2 e del 4</b>. Al turn (manca una carta) moltiplichi gli outs per 2. Al flop, se vedrai sia turn che river senza altre puntate (per esempio sei all-in), moltiplichi per 4. Se al flop affronti una puntata e al turn ce ne sarà un'altra, usa il ×2: ti stai pagando una carta sola.",
+          say: "Ora trasformi gli outs in percentuale con la <b>regola del 2 e del 4</b>. Al turn (manca una carta) moltiplichi gli outs per 2. Al flop, se vedrai sia turn che river senza altre puntate (per esempio sei all-in), moltiplichi per 4. Se al flop affronti una puntata e al turn ce ne sarà un'altra, usa il ×2: ti stai pagando una carta sola.",
           board: { title: "Regola del 2 e del 4", rules: [
             "<b>Turn → river</b> (1 carta): outs × <b>2</b>",
             "<b>Flop → river</b> (2 carte, se sei all-in): outs × <b>4</b>",
@@ -413,7 +413,7 @@
           ] }
         },
         {
-          say: "Mettiamo tutto insieme. Sei al turn con A♥5♥ e progetto di colore. Il piatto è di 20 bb e il BB punta 10 bb. Prova a fare i conti da solo prima di andare avanti: quanta equity ti serve e quanta ne hai?",
+          say: "Ora metti tutto insieme. Sei al turn con A♥5♥ e progetto di colore. Il piatto è di 20 bb e il BB punta 10 bb. Prova a fare i conti da solo prima di andare avanti: quanta equity ti serve e quanta ne hai?",
           table: {
             seats: { UTG: { folded: true }, HJ: { folded: true }, CO: { folded: true }, BTN: { hero: true, cards: ["Ah", "5h"], stack: 85 }, SB: { folded: true }, BB: { stack: 75, bet: 10 } },
             button: "BTN", pot: 20, board: ["Kh", "9h", "4c", "Jd"], toAct: "BTN", actions: ["Fold", "Call 10", "Raise 30"],
@@ -421,7 +421,7 @@
           }
         },
         {
-          say: "Ecco la soluzione. Ti serve il 25% ma hai circa il 19,6%: con le sole pot odds è un <b>fold</b>. Per capire bene perché, calcoliamo quanto guadagni o perdi in media se chiami: si chiama <b>valore atteso (EV)</b>.",
+          say: "Ecco la soluzione. Ti serve il 25% ma hai circa il 19,6%: con le sole pot odds è un <b>fold</b>. Per capire bene perché, calcola quanto guadagni o perdi in media se chiami: si chiama <b>valore atteso (EV)</b>.",
           board: { title: "Soluzione: fold", rules: [
             "Equity richiesta: 10 ÷ (20 + 10 + 10) = <b>25%</b>",
             "Equity: 9 outs su 46 carte = <b>19,6%</b> (regola del 2: ~18%)",
@@ -430,7 +430,7 @@
           ] }
         },
         {
-          say: "Cambiamo solo la size: stesso piatto di 20 bb, stessa mano, ma il BB punta <b>5 bb</b> invece di 10. Ora il prezzo è molto più basso e il call diventa profittevole. Vedi come la stessa mano può essere un fold o un call solo in base al prezzo?",
+          say: "Ora cambia solo la size: stesso piatto di 20 bb, stessa mano, ma il BB punta <b>5 bb</b> invece di 10. Ora il prezzo è molto più basso e il call diventa profittevole. Vedi come la stessa mano può essere un fold o un call solo in base al prezzo?",
           mood: "wow",
           table: {
             seats: { UTG: { folded: true }, HJ: { folded: true }, CO: { folded: true }, BTN: { hero: true, cards: ["Ah", "5h"], stack: 85 }, SB: { folded: true }, BB: { stack: 80, bet: 5 } },
@@ -444,7 +444,7 @@
           ] }
         },
         {
-          say: "Ultima cosa: le pot odds sono il punto di partenza, non tutta la storia. Ci sono fattori che rendono un call migliore o peggiore di quello che dicono i numeri. Li approfondiremo nelle prossime lezioni.",
+          say: "Ultima cosa: le pot odds sono il punto di partenza, non tutta la storia. Ci sono fattori che rendono un call migliore o peggiore di quello che dicono i numeri. Li approfondisci nelle prossime lezioni.",
           board: { title: "Cosa i numeri non dicono (ancora)", rules: [
             "<b>Implied odds</b>: se chiudi il colore puoi vincere altre fiches al river (lezione 8).",
             "<b>Reverse implied odds</b>: a volte chiudi il progetto e perdi lo stesso, contro un progetto più alto.",

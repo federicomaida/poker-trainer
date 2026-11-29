@@ -11,6 +11,25 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
   }
   var progress = loadProgress();
+
+  /* ---------- Impostazioni ---------- */
+  var SKEY = "pokerTrainer.settings.v1";
+  var settings = { assoCattivo: true };
+  try { var st = JSON.parse(localStorage.getItem(SKEY)); if (st) for (var k in st) settings[k] = st[k]; } catch (e) {}
+  function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch (e) {} }
+
+  /* Battuta di Asso: pesca a caso senza ripetere finché non le ha usate tutte */
+  var used = {};
+  function assoLine(ok) {
+    var mode = settings.assoCattivo ? "cattivo" : "gentile";
+    var key = mode + (ok ? "R" : "W");
+    var list = ASSO_LINES[mode][ok ? "right" : "wrong"];
+    if (!used[key] || used[key].length >= list.length) used[key] = [];
+    var free = list.filter(function (_, i) { return used[key].indexOf(i) < 0; });
+    var pick = free[Math.floor(Math.random() * free.length)];
+    used[key].push(list.indexOf(pick));
+    return pick;
+  }
   function isDone(id) { return !!progress[id]; }
   function markDone(id, score) { progress[id] = { done: true, score: score, at: Date.now() }; saveProgress(progress); }
   function totalDone() { return Object.keys(progress).length; }
@@ -67,6 +86,7 @@
       '<button class="link" id="reset">Azzera progressi</button></footer>';
     html += "</main></div>";
     app.innerHTML = html;
+    document.getElementById("cattivo").onchange = function () { settings.assoCattivo = this.checked; saveSettings(); };
     var r = document.getElementById("reset");
     r.onclick = function () {
       if (r.dataset.armed) { progress = {}; saveProgress(progress); renderMap(); }
@@ -94,7 +114,10 @@
       return '<a class="jump" href="#cap-' + ch.id + '" data-cap="' + ch.id + '"><span>' + ch.label.replace("LIVELLO ", "") + "</span>" + ch.name + "<small>" + done + "/" + ch.lessons.length + "</small></a>";
     }).join("");
     return '<aside class="side"><div class="side-sec"><div class="side-title">Allenamento</div>' + tools + "</div>" +
-      '<div class="side-sec side-levels"><div class="side-title">Livelli</div>' + chapters + "</div></aside>";
+      '<div class="side-sec side-levels"><div class="side-title">Livelli</div>' + chapters + "</div>" +
+      '<div class="side-sec"><div class="side-title">Impostazioni</div>' +
+      '<label class="switch-row"><span><b>Modalità Asso cattivo</b><small>Asso ti insulta pesante quando sbagli. Spegnila per la versione gentile.</small></span>' +
+      '<input type="checkbox" id="cattivo"' + (settings.assoCattivo ? " checked" : "") + '><i class="switch"></i></label></div></aside>';
   }
 
   /* ---------- Pagina strumento ---------- */
@@ -205,7 +228,7 @@
           document.querySelector('.opt[data-i="' + q.correct + '"]').classList.add("right");
           var fb = document.getElementById("fb");
           fb.className = "feedback show " + (ok ? "ok" : "ko");
-          fb.innerHTML = '<div class="talk mini">' + UI.mascot(ok ? "" : "wow") + '<div class="bubble"><p><b>' + (ok ? "Giusto!" : "Non proprio.") + "</b> " + q.explain + "</p>" +
+          fb.innerHTML = '<div class="talk mini">' + UI.mascot(ok ? "" : "wow") + '<div class="bubble"><p><b>' + UI.esc(assoLine(ok)) + "</b> " + q.explain + "</p>" +
             '<button class="btn primary" id="nextq">' + (state.q < data.quiz.length - 1 ? "Prossima domanda" : "Vedi risultato") + "</button></div></div>";
           document.getElementById("nextq").onclick = function () {
             if (state.q < data.quiz.length - 1) { state.q++; drawQuiz(); }
